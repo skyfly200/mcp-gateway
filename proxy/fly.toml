@@ -1,7 +1,7 @@
 # Tesla signing proxy for mcp-gateway. It stops when idle and starts on the next command.
 # Secrets (set with fly secrets, never in this file): TESLA_PRIVATE_KEY, PROXY_SECRET.
 app = "skyfly-tesla-proxy"
-primary_region = "den"
+primary_region = "dfw"
 
 [build]
   dockerfile = "Dockerfile"
