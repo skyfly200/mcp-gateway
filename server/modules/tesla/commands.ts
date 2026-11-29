@@ -4,8 +4,9 @@ import { fleet, fleetToken, TeslaError } from './client'
 /**
  * Signed vehicle commands go through Tesla's vehicle-command proxy (tesla-http-proxy),
  * which holds the app private key and signs each command. Phase 2 runs it on Fly.
- * Env: TESLA_COMMAND_PROXY_URL, e.g. https://tesla-proxy.fly.dev
- *      TESLA_COMMAND_PROXY_CA (optional) PEM of the proxy's self-signed TLS cert.
+ * Env: TESLA_COMMAND_PROXY_URL, e.g. https://skyfly-tesla-proxy.fly.dev (proxy/ in this repo)
+ *      TESLA_COMMAND_PROXY_SECRET, sent as X-Proxy-Secret; must match the proxy's PROXY_SECRET.
+ *      TESLA_COMMAND_PROXY_CA (optional) PEM of a self-signed proxy TLS cert. Not needed on Fly.
  */
 const TIMEOUT_MS = 20_000
 
@@ -15,6 +16,13 @@ function proxyDispatcher(): Agent | undefined {
   if (!ca) return undefined
   dispatcher ??= new Agent({ connect: { ca } })
   return dispatcher
+}
+
+function proxyHeaders(token: string): Record<string, string> {
+  const h: Record<string, string> = { 'authorization': `Bearer ${token}`, 'content-type': 'application/json' }
+  const secret = process.env.TESLA_COMMAND_PROXY_SECRET
+  if (secret) h['x-proxy-secret'] = secret
+  return h
 }
 
 interface CommandResponse {
@@ -35,7 +43,7 @@ export async function sendCommand(vin: string, command: string, body: Record<str
   try {
     res = await fetch(url, {
       method: 'POST',
-      headers: { authorization: `Bearer ${await fleetToken()}`, 'content-type': 'application/json' },
+      headers: proxyHeaders(await fleetToken()),
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(TIMEOUT_MS),
       // undici option; ignored by other fetch implementations.

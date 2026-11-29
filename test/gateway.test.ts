@@ -11,6 +11,7 @@ process.env.DATABASE_URL = 'postgresql://u:p@ep-test-123.us-east-2.aws.neon.tech
 process.env.ENCRYPTION_KEY = randomBytes(32).toString('base64')
 process.env.TESLA_CLIENT_ID = 'test-client'
 process.env.TESLA_COMMAND_PROXY_URL = 'https://proxy.test'
+process.env.TESLA_COMMAND_PROXY_SECRET = 'proxy-secret-test'
 
 const { encrypt } = await import('../server/utils/crypto')
 const { buildServer } = await import('../server/gateway/registry')
@@ -43,6 +44,7 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   }
   if (url.startsWith('https://proxy.test/')) {
     assert.equal(new Headers(init?.headers).get('authorization'), 'Bearer access-123')
+    assert.equal(new Headers(init?.headers).get('x-proxy-secret'), 'proxy-secret-test')
     posted.push({ url, body: JSON.parse(String(init?.body ?? '{}')) })
     return Response.json({ response: carResult })
   }
