@@ -3,7 +3,7 @@
 Features that are merged but not yet tested by hand. Written so a browser-driving AI can follow the steps.
 Kept separate from [SETUP.md](SETUP.md). Remove an item once it passes.
 
-Base URL below: `https://tesla.skylerfly.com` (change it if the domain differs).
+Base URL below: `https://mcp.skylerfly.com` (change it if the domain differs).
 
 ## Phase 1 (merged Nov 25, 2026). Needs SETUP.md phase 1 done first.
 

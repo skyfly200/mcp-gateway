@@ -105,13 +105,13 @@ Kept separate from the testing log. In the repo these become SETUP.md and TESTIN
 3. developer.tesla.com: create the app (personal). Scopes: openid, offline_access, vehicle_device_data, vehicle_location, vehicle_cmds, vehicle_charging_cmds. Allowed origin and redirect URI come from step 6. You accept Tesla's terms here.
 4. Tesla billing: add a payment method and set a low billing limit (for example $10).
 5. Make the key pair on your own machine: `openssl ecparam -name prime256v1 -genkey -noout -out private-key.pem`, then `openssl ec -in private-key.pem -pubout -out public-key.pem`. The public key goes in the repo. The private key goes only to Fly secrets.
-6. Porkbun DNS: `tesla.skylerfly.com` to Vercel, `telemetry.skylerfly.com` to the Fly dedicated IPv4.
+6. Porkbun DNS: `mcp.skylerfly.com` to Vercel, `telemetry.skylerfly.com` to the Fly dedicated IPv4.
 7. Vercel: import the repo, add env vars (Tesla client ID and secret, Neon URL, encryption key, proxy secret).
 8. Neon: a new free project (I can create it on your yes).
 9. Fly: a new app, the dedicated IPv4, the private key as a secret, a TLS cert for telemetry.skylerfly.com.
 10. Run Tesla's partner register call once (I can do it on your yes, after steps 3 to 6).
 11. Sign in with Tesla once on the app's login page and approve the scopes.
-12. Pair the virtual key: open `https://tesla.com/_ak/tesla.skylerfly.com` on your phone, approve in the Tesla app, tap your key card in the car.
+12. Pair the virtual key: open `https://tesla.com/_ak/mcp.skylerfly.com` on your phone, approve in the Tesla app, tap your key card in the car.
 13. Check car firmware is 2024.26 or later for streaming.
 14. Add the MCP URL and a token to each agent.
 
